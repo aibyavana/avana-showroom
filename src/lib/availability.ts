@@ -7,6 +7,8 @@ export const SCHEDULE_CONFIG = {
   daysAhead: 21,      // slots generated this many days forward
   // Blocks all bookings up to and including this date (Vancouver time). Set to null to reopen.
   blockedUntil: '2026-11-19' as string | null,
+  // Individual days off (Vancouver calendar dates, YYYY-MM-DD). Remove a date to reopen it.
+  blockedDates: ['2026-12-07', '2026-12-08', '2026-12-09'] as string[],
   rules: [
     { weekday: 1, startHour: 10, endHour: 20 }, // Monday    10:00–20:00 Vancouver
     { weekday: 2, startHour: 10, endHour: 20 }, // Tuesday   10:00–20:00 Vancouver
@@ -42,7 +44,12 @@ export function generateAvailableSlots(
   now: Date = new Date(),
   durationMinutes: number = 30,
 ): Date[] {
-  const { slotMinutes, leadTimeHours, daysAhead, rules, blockedUntil } = SCHEDULE_CONFIG
+  const { slotMinutes, leadTimeHours, daysAhead, rules, blockedUntil, blockedDates } = SCHEDULE_CONFIG
+  const blockedDateSet = new Set(blockedDates)
+  // en-CA formats as YYYY-MM-DD; uses the runtime's tz data, so no hardcoded UTC offset.
+  const vancouverDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: SCHEDULE_CONFIG.timezone, year: 'numeric', month: '2-digit', day: '2-digit',
+  })
   const stepMs = slotMinutes * 60 * 1000
   const leadMs = leadTimeHours * 60 * 60 * 1000
   const endMs = now.getTime() + daysAhead * 24 * 60 * 60 * 1000
@@ -65,6 +72,7 @@ export function generateAvailableSlots(
       for (let b = 0; b < blocksNeeded; b++) {
         const blockMs = ms + b * stepMs
         if (takenMs.has(blockMs)) { valid = false; break }
+        if (blockedDateSet.has(vancouverDate.format(new Date(blockMs)))) { valid = false; break }
         const { weekday, hour } = getVancouverParts(blockMs)
         if (!rules.find(r => r.weekday === weekday && hour >= r.startHour && hour < r.endHour)) {
           valid = false; break
