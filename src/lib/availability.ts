@@ -10,7 +10,7 @@ export const SCHEDULE_CONFIG = {
   // Individual days off (Vancouver calendar dates, YYYY-MM-DD). Remove a date to reopen it.
   blockedDates: ['2026-12-07', '2026-12-08', '2026-12-09'] as string[],
   rules: [
-    { weekday: 1, startHour: 10, endHour: 20 }, // Monday    10:00–20:00 Vancouver
+    // Monday removed Dec 2026 (no Monday bookings). Re-add { weekday: 1, startHour: 10, endHour: 20 } to reopen.
     { weekday: 2, startHour: 10, endHour: 20 }, // Tuesday   10:00–20:00 Vancouver
     { weekday: 3, startHour: 10, endHour: 20 }, // Wednesday 10:00–20:00 Vancouver
     { weekday: 4, startHour: 10, endHour: 20 }, // Thursday  10:00–20:00 Vancouver
