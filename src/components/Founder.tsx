@@ -144,26 +144,6 @@ export function Founder() {
                 revenue for the brands I believe in.
               </p>
               <p>
-                But the industry is changing fast, and most brands can't tell
-                what's real from what's noise. That's why I started{" "}
-                <a
-                  href="https://www.thetechoffashion.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    color: GOLD,
-                    fontWeight: 700,
-                    textDecoration: "underline",
-                    textUnderlineOffset: "0.18em",
-                    textDecorationThickness: "1px",
-                  }}
-                >
-                  The Tech of Fashion
-                </a>{" "}
-                — where I translate what's actually worth knowing in fashion
-                tech and AI, and call out what's BS.
-              </p>
-              <p>
                 <strong className="font-bold">AVANA Showroom</strong> is my
                 agency. <strong className="font-bold">AI by AVANA</strong> is
                 how I help brands build the right systems. And{" "}
@@ -388,26 +368,6 @@ export function Founder() {
             buyers, built sales strategies from scratch, and generated over{" "}
             <strong className="font-bold">$15M</strong> in wholesale revenue for
             the brands I believe in.
-          </p>
-          <p>
-            But the industry is changing fast, and most brands can't tell what's
-            real from what's noise. That's why I started{" "}
-            <a
-              href="https://www.thetechoffashion.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                color: GOLD,
-                fontWeight: 700,
-                textDecoration: "underline",
-                textUnderlineOffset: "0.18em",
-                textDecorationThickness: "1px",
-              }}
-            >
-              The Tech of Fashion
-            </a>{" "}
-            — where I translate what's actually worth knowing in fashion tech
-            and AI, and call out what's BS.
           </p>
           <p>
             <strong className="font-bold">AVANA Showroom</strong> is my agency.{" "}

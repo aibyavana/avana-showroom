@@ -74,8 +74,7 @@ const PERSON_SCHEMA = JSON.stringify({
   "url": "https://avanashowroom.com/meet-the-founder",
   "image": "https://avanashowroom.com/amanda-founder.png",
   "description": "Sixteen years across New York PR, celebrity representation, and luxury fashion. Founder of AVANA Showroom and AI by AVANA.",
-  "email": "amanda@avanashowroom.com",
-  "sameAs": ["https://www.thetechoffashion.com/"]
+  "email": "amanda@avanashowroom.com"
 });
 
 function MeetTheFounderPage() {
@@ -570,24 +569,6 @@ function ChaptersSection() {
                   <G>wholesale strategy, celebrity and fashion PR, and emerging technology</G>. I believe
                   the future of fashion belongs to brands that are both creatively strong and operationally
                   intelligent, and I'm building the systems to support that evolution.
-                </p>
-                <p style={{ ...PROSE, marginTop: "1.5rem" }}>
-                  I also write about where fashion and technology collide at{" "}
-                  <a
-                    href="https://www.thetechoffashion.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: GOLD,
-                      fontWeight: 700,
-                      textDecoration: "none",
-                      borderBottom: `1px solid ${GOLD}`,
-                      paddingBottom: "1px",
-                    }}
-                  >
-                    The Tech of Fashion
-                  </a>
-                  .
                 </p>
               </div>
             </div>
