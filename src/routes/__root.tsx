@@ -105,6 +105,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <link rel="icon" type="image/png" href="/favicon.png" />
         {GA4_ID && (
           <>
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} />

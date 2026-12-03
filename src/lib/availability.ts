@@ -5,6 +5,8 @@ export const SCHEDULE_CONFIG = {
   slotMinutes: 30,
   leadTimeHours: 24,  // no booking within 24h from now
   daysAhead: 21,      // slots generated this many days forward
+  // Blocks all bookings up to and including this date (Vancouver time). Set to null to reopen.
+  blockedUntil: '2026-11-19' as string | null,
   rules: [
     { weekday: 1, startHour: 10, endHour: 20 }, // Monday    10:00–20:00 Vancouver
     { weekday: 2, startHour: 10, endHour: 20 }, // Tuesday   10:00–20:00 Vancouver
@@ -40,17 +42,23 @@ export function generateAvailableSlots(
   now: Date = new Date(),
   durationMinutes: number = 30,
 ): Date[] {
-  const { slotMinutes, leadTimeHours, daysAhead, rules } = SCHEDULE_CONFIG
+  const { slotMinutes, leadTimeHours, daysAhead, rules, blockedUntil } = SCHEDULE_CONFIG
   const stepMs = slotMinutes * 60 * 1000
   const leadMs = leadTimeHours * 60 * 60 * 1000
   const endMs = now.getTime() + daysAhead * 24 * 60 * 60 * 1000
   const blocksNeeded = Math.ceil(durationMinutes / slotMinutes)
+  // blockedUntil is a Vancouver calendar date — block through the end of that day (24:00 Vancouver).
+  // Vancouver is UTC-8 (PST) for this date; -07:00 (PDT) only applies mid-March to early November.
+  const blockedUntilMs = blockedUntil
+    ? new Date(`${blockedUntil}T23:59:59-08:00`).getTime()
+    : 0
 
   const slots: Date[] = []
   let cursor = new Date(Math.ceil(now.getTime() / stepMs) * stepMs)
 
   while (cursor.getTime() < endMs) {
     const ms = cursor.getTime()
+    if (ms <= blockedUntilMs) { cursor = new Date(ms + stepMs); continue }
     if (ms - now.getTime() >= leadMs) {
       // All 30-min blocks required for this duration must be within a valid rule window AND free
       let valid = true
