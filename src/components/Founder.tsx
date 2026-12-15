@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useRef, Fragment } from "react";
 import {
   motion,
@@ -9,7 +10,6 @@ import {
 import { GOLD, WARM_GREY, CANVAS } from "@/lib/tokens";
 import { Reveal } from "@/components/Reveal";
 
-const MAILTO = "mailto:amanda@avanashowroom.com";
 
 // Generous feathered mask: keeps the face crisp but dissolves the studio
 // background on the top, left and bottom edges into the warm canvas.
@@ -132,20 +132,50 @@ export function Founder() {
                 lineHeight: 1.85,
               }}
             >
-            <p>
-              I've spent 16 years in luxury wholesale, moving fashion brands
-              into the world's best retailers —{" "}
-              <strong className="font-bold whitespace-nowrap">NET-A-PORTER</strong>, Revolve,
-                One&amp;Only hotels and beyond. I've sat across the table from
-                buyers, built sales strategies from scratch, and generated over{" "}
-                <strong className="font-bold">$15M</strong> in wholesale
-                revenue for the brands I believe in.
+              <p>
+                For over 16 years, I've worked across the global fashion industry,
+                building brands, developing collections and connecting distinctive
+                businesses with some of the world's most prestigious retailers and
+                luxury destinations.
               </p>
               <p>
-                <strong className="font-bold">AVANA Showroom</strong> is my
-                agency. <strong className="font-bold">AI by AVANA</strong> is
-                how I help brands build the right systems.
+                With more than <strong className="font-bold">$15 million</strong> in
+                cumulative wholesale sales, my experience spans brand strategy,
+                international distribution, product development, commercial growth
+                and the evolving intersection of fashion and technology.
               </p>
+              <p>
+                <strong className="font-bold">AVANA</strong> is the culmination of that
+                experience: an independent fashion consultancy and international
+                wholesale agency working across creativity, commerce and innovation.
+              </p>
+              <p>
+                I work with founders and businesses looking to build something
+                meaningful, enter new markets and explore what's next for the
+                business of fashion.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.7} className="mt-12">
+              <EngagePathways />
+            </Reveal>
+
+            <Reveal delay={0.8} className="mt-10">
+              <Link
+                to="/meet-the-founder"
+                className="group relative inline-block text-sm uppercase"
+                style={{
+                  color: GOLD,
+                  fontFamily: "Arial, Helvetica, sans-serif",
+                  letterSpacing: "0.28em",
+                }}
+              >
+                Meet the Founder
+                <span
+                  className="absolute left-0 -bottom-1 h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  style={{ backgroundColor: GOLD }}
+                />
+              </Link>
             </Reveal>
           </motion.div>
 
@@ -241,8 +271,8 @@ export function Founder() {
 
             {/* CTA — under the portrait, right-aligned */}
             <Reveal delay={0.9} className="mt-10 flex justify-end mr-[-2vw]">
-              <a
-                href={MAILTO}
+              <Link
+                to="/consulting"
                 className="group relative inline-block text-sm uppercase"
                 style={{
                   color: GOLD,
@@ -250,12 +280,12 @@ export function Founder() {
                   letterSpacing: "0.28em",
                 }}
               >
-                Work with me
+                Work With Me
                 <span
                   className="absolute left-0 -bottom-1 h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"
                   style={{ backgroundColor: GOLD }}
                 />
-              </a>
+              </Link>
             </Reveal>
           </motion.div>
         </div>
@@ -330,25 +360,37 @@ export function Founder() {
           }}
         >
           <p>
-            I've spent 16 years in luxury wholesale, moving fashion brands into
-            the world's best retailers —{" "}
-            <strong className="font-bold">NET-A-PORTER</strong>, Revolve,
-            One&amp;Only hotels and beyond. I've sat across the table from
-            buyers, built sales strategies from scratch, and generated over{" "}
-            <strong className="font-bold">$15M</strong> in wholesale revenue for
-            the brands I believe in.
+            For over 16 years, I've worked across the global fashion industry,
+            building brands, developing collections and connecting distinctive
+            businesses with some of the world's most prestigious retailers and
+            luxury destinations.
           </p>
           <p>
-            <strong className="font-bold">AVANA Showroom</strong> is my agency.{" "}
-            <strong className="font-bold">AI by AVANA</strong> is how I help
-            brands build the right systems.
+            With more than <strong className="font-bold">$15 million</strong> in
+            cumulative wholesale sales, my experience spans brand strategy,
+            international distribution, product development, commercial growth
+            and the evolving intersection of fashion and technology.
+          </p>
+          <p>
+            <strong className="font-bold">AVANA</strong> is the culmination of that
+            experience: an independent fashion consultancy and international
+            wholesale agency working across creativity, commerce and innovation.
+          </p>
+          <p>
+            I work with founders and businesses looking to build something
+            meaningful, enter new markets and explore what's next for the
+            business of fashion.
           </p>
         </Reveal>
 
-        {/* Mobile CTA */}
-        <Reveal delay={0.4} className="mt-10">
-          <a
-            href={MAILTO}
+        <Reveal delay={0.3} className="mt-10">
+          <EngagePathways />
+        </Reveal>
+
+        {/* Mobile CTAs — stacked */}
+        <Reveal delay={0.4} className="mt-10 flex flex-col items-start gap-6">
+          <Link
+            to="/meet-the-founder"
             className="inline-block text-sm uppercase"
             style={{
               color: GOLD,
@@ -356,8 +398,19 @@ export function Founder() {
               letterSpacing: "0.28em",
             }}
           >
-            Work with me
-          </a>
+            Meet the Founder
+          </Link>
+          <Link
+            to="/consulting"
+            className="inline-block text-sm uppercase"
+            style={{
+              color: GOLD,
+              fontFamily: "Arial, Helvetica, sans-serif",
+              letterSpacing: "0.28em",
+            }}
+          >
+            Work With Me
+          </Link>
         </Reveal>
       </div>
 
@@ -400,5 +453,45 @@ export function Founder() {
         </motion.div>
       </div>
     </section>
+  );
+}
+
+// Two primary ways to engage with AVANA (homepage pathway into the consulting page).
+const PATHWAYS = [
+  { n: "01", label: "International Wholesale & Brand Representation", hash: "representation" },
+  { n: "02", label: "Strategic Consulting & Advisory", hash: undefined },
+] as const;
+
+function EngagePathways() {
+  return (
+    <div>
+      <p
+        className="text-[0.62rem] uppercase"
+        style={{ color: GOLD, fontFamily: "Arial, Helvetica, sans-serif", letterSpacing: "0.4em", margin: "0 0 0.9rem" }}
+      >
+        Two ways to work with AVANA
+      </p>
+      <div style={{ borderTop: "1px solid rgba(184,144,46,0.25)" }}>
+        {PATHWAYS.map((p) => (
+          <Link
+            key={p.n}
+            to="/consulting"
+            hash={p.hash}
+            className="group flex items-baseline gap-4"
+            style={{
+              borderBottom: "1px solid rgba(184,144,46,0.25)",
+              padding: "0.95rem 0",
+              color: WARM_GREY,
+              fontFamily: "'Archivo', Arial, Helvetica, sans-serif",
+              textDecoration: "none",
+            }}
+          >
+            <span style={{ color: GOLD, fontWeight: 700, fontSize: "0.65rem", letterSpacing: "0.25em" }}>{p.n}</span>
+            <span style={{ fontWeight: 700, fontSize: "1rem", letterSpacing: "-0.005em", flex: 1 }}>{p.label}</span>
+            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" style={{ color: GOLD }}>→</span>
+          </Link>
+        ))}
+      </div>
+    </div>
   );
 }

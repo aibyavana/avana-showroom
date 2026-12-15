@@ -57,56 +57,193 @@ const INPUT_BASE: React.CSSProperties = {
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
-const OFFERINGS: Array<{
+const EXPERTISE: Array<{
   n: string;
   title: string;
+  lead: string;
   body: string;
-  linkTo?: string;
-  linkLabel?: string;
+  focus: string[];
 }> = [
   {
     n: "01",
-    title: "Wholesale Strategy",
-    body: "Getting your brand into the right rooms. Buyer relationships, showroom strategy, order minimums, and the positioning that makes the pitch before you speak. Built on sixteen years of knowing what buyers actually want, and what makes them say no.",
+    title: "Brand Strategy & Positioning",
+    lead: "A beautiful brand is not necessarily a commercially viable business.",
+    body: "From defining who your brand is and where it belongs in the market to identifying your customer, competitive landscape and commercial opportunities, I help establish the strategic foundation that informs everything that follows.",
+    focus: [
+      "Brand positioning and differentiation",
+      "Brand identity and creative direction",
+      "Competitive and market analysis",
+      "Customer definition",
+      "Brand development and repositioning",
+      "Go-to-market strategy",
+    ],
   },
   {
     n: "02",
-    title: "DTC & Ecommerce Sales",
-    body: "The full channel, built right. Pricing architecture, DTC margin, customer acquisition, and the conversion gaps most brands stop too early to find. The difference between a store that looks good and one that sells.",
+    title: "Global Wholesale & Distribution",
+    lead: "Getting your brand into the right rooms, and knowing which rooms aren't worth entering.",
+    body: "With over 16 years of industry experience, I understand how buyers think, how retail relationships are built and what makes a brand commercially attractive.",
+    focus: [
+      "Wholesale readiness and strategy",
+      "Buyer and retailer targeting",
+      "International distribution",
+      "Pricing and margin architecture",
+      "Wholesale sales materials",
+      "Trade show and seasonal sales strategy",
+      "Retail relationship development",
+    ],
   },
   {
     n: "03",
-    title: "Collection Design & Direction",
-    body: "Product that earns its price. Range architecture, seasonal planning, and the commercial instinct behind what actually sells versus what just photographs well. Direction grounded in what the market is asking for, not what trends say it should want.",
+    title: "International Market Expansion",
+    lead: "Entering a new market requires more than finding a distributor.",
+    body: "I help brands understand where they belong, which opportunities are commercially viable and how to approach international growth with intention.",
+    focus: [
+      "Market entry and expansion strategy",
+      "International market positioning",
+      "Geographic opportunity assessment",
+      "Distribution models",
+      "Strategic retail partnerships",
+      "Market-specific commercial planning",
+    ],
   },
   {
     n: "04",
-    title: "Photography & Art Direction",
-    body: "Campaign assets that open doors. Art direction, casting, and production for imagery that moves buyers and converts online, not just in the lookbook. Visual strategy built around where the images actually need to work.",
+    title: "Commercial & Business Strategy",
+    lead: "Creativity builds desire. Commercial strategy builds the business behind it.",
+    body: "I work with founders to identify revenue opportunities, evaluate existing business models and make better decisions about how their brands operate and grow.",
+    focus: [
+      "Business model development",
+      "Revenue diversification",
+      "Pricing and profitability",
+      "Commercial audits",
+      "Sales channel strategy",
+      "Growth planning",
+      "Strategic business development",
+    ],
   },
   {
     n: "05",
-    title: "Shopify & Store Strategy",
-    body: "The store as a sales tool. Catalog health, AI-readiness, conversion architecture, and the fixes that make a real difference to a buyer reviewing your site. Most brands don't know what their store is costing them.",
+    title: "Product & Collection Strategy",
+    lead: "Product that earns its price.",
+    body: "I approach collection development through both a creative and commercial lens, helping brands understand what deserves a place in their assortment, what is missing and what their market is actually asking for.",
+    focus: [
+      "Collection audits and direction",
+      "Assortment architecture",
+      "Product positioning",
+      "Seasonal development",
+      "Product pricing",
+      "Commercial merchandising",
+      "Sourcing and production strategy",
+    ],
   },
   {
     n: "06",
-    title: "AI Strategy",
-    body: "The AI layer your brand doesn't know it needs yet. From AI executives to full workflow automation. If you're ready to build the system, the full picture is at AI by AVANA.",
-    linkTo: "/ai-by-avana",
-    linkLabel: "See AI by AVANA",
+    title: "DTC & Ecommerce Strategy",
+    lead: "A beautiful online store means very little if it doesn't convert.",
+    body: "I help brands evaluate the relationship between their digital presence, product offering, customer experience and commercial performance.",
+    focus: [
+      "Direct-to-consumer strategy",
+      "Shopify and ecommerce audits",
+      "Product catalog and merchandising",
+      "Customer experience",
+      "Conversion opportunities",
+      "Digital sales strategy",
+      "Ecommerce positioning",
+    ],
+  },
+  {
+    n: "07",
+    title: "Creative & Art Direction",
+    lead: "Imagery is not simply an expression of a brand. It is one of its most important commercial assets.",
+    body: "I help businesses develop a visual direction that communicates their identity, strengthens their positioning and works across wholesale, retail and digital channels.",
+    focus: [
+      "Campaign concepts",
+      "Creative and photographic direction",
+      "Brand storytelling",
+      "Lookbook and campaign strategy",
+      "Creative production",
+      "Visual positioning",
+      "AI-assisted creative exploration",
+    ],
+  },
+  {
+    n: "08",
+    title: "Luxury Retail & Hospitality Strategy",
+    lead: "Some of the most interesting opportunities in fashion exist beyond traditional retail.",
+    body: "I work with brands and luxury hospitality businesses to identify opportunities across resort retail, exclusive collections, destination-led experiences, private label and strategic collaborations.",
+    focus: [
+      "Luxury resort retail",
+      "Hotel boutique strategy",
+      "Private label collections",
+      "Brand and hospitality collaborations",
+      "Exclusive capsule collections",
+      "Pop-up concepts",
+      "Retail assortment development",
+    ],
+  },
+];
+
+const TECH_FOCUS = [
+  "Fashion technology and AI strategy",
+  "AI readiness and opportunity assessments",
+  "Emerging business models",
+  "Creative and product innovation",
+  "Wholesale and retail technology",
+  "Digital transformation",
+  "Technology evaluation and adoption strategy",
+  "Strategic technology partnerships",
+  "Fashion industry advisory for technology companies",
+];
+
+const WAYS: Array<{ title: string; body: string; note?: string; book?: boolean }> = [
+  {
+    title: "Strategic Consultation",
+    body: "A focused, 60-minute working session designed to evaluate your business, discuss opportunities and identify the most meaningful next steps.",
+    note: "$500, credited in full toward a subsequent engagement.",
+    book: true,
+  },
+  {
+    title: "Brand & Commercial Audits",
+    body: "An in-depth assessment of your existing brand, positioning, product offering, pricing, distribution and commercial opportunities, with actionable strategic recommendations.",
+  },
+  {
+    title: "Project-Based Consulting",
+    body: "Defined strategic engagements focused on specific business objectives, including brand development, market entry, wholesale readiness, collection strategy or new commercial opportunities.",
+  },
+  {
+    title: "Ongoing Strategic Advisory",
+    body: "An ongoing relationship providing founders and businesses with access to experienced strategic guidance, commercial perspective and industry expertise. Designed for businesses that benefit from an independent strategic partner without requiring a full-time executive.",
+  },
+  {
+    title: "Industry Advisory & Collaboration",
+    body: "Available for select fashion technology advisory, industry collaborations, research partnerships, speaking engagements and panel discussions.",
   },
 ];
 
 const AREAS = [
-  "Wholesale Strategy",
+  "Brand Strategy & Positioning",
+  "Global Wholesale & Distribution",
+  "International Market Expansion",
+  "Commercial & Business Strategy",
+  "Product & Collection Strategy",
   "DTC & Ecommerce",
-  "Collection Direction",
-  "Photography & Art Direction",
-  "Shopify & Store Strategy",
-  "AI Strategy",
-  "AI Implementation Program",
-  "White-Glove Creative",
+  "Creative & Art Direction",
+  "Luxury Retail & Hospitality",
+  "Technology & Innovation",
+  "White-Glove Product Development",
+  "Ongoing Strategic Advisory",
+  "Industry Collaboration & Speaking",
+  "Other",
+];
+
+const ENGAGEMENT_TYPES = [
+  "Strategic consultation",
+  "Defined project",
+  "Ongoing advisory",
+  "Wholesale representation",
+  "Industry collaboration",
+  "Not sure yet",
 ];
 
 // ── Zod schema ────────────────────────────────────────────────────────────────
@@ -122,49 +259,60 @@ const schema = z.object({
       "Include your country code, e.g. +44 7700 900000"
     ),
   email: z.string().trim().email("Enter a valid email address").max(254),
-  brand_name: z.string().trim().min(1, "Brand name is required").max(200),
-  website: z.string().trim().min(1, "Website or Instagram is required").max(500),
+  brand_name: z.string().trim().min(1, "Brand or company name is required").max(200),
+  website: z.string().trim().min(1, "Website, Instagram or LinkedIn is required").max(500),
   message: z.string().trim().max(2000).optional(),
 });
 
 // ── Route ─────────────────────────────────────────────────────────────────────
 
+const PAGE_TITLE = "Fashion Business Consulting & Brand Strategy | AVANA";
+const PAGE_DESCRIPTION =
+  "Fashion industry consulting with Amanda Van As. Brand strategy, global wholesale, market expansion, product development and fashion technology. Over 16 years of industry experience.";
+
 const CONSULTING_SCHEMA = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Consulting — AVANA Showroom",
-  "provider": {
+  "@type": "ProfessionalService",
+  "name": "AVANA Fashion Business Consulting",
+  "url": "https://avanashowroom.com/consulting",
+  "description": PAGE_DESCRIPTION,
+  "areaServed": "Worldwide",
+  "serviceType": [
+    "Fashion brand strategy",
+    "Wholesale consulting",
+    "International fashion distribution",
+    "Fashion market expansion",
+    "Fashion product development",
+    "Luxury hospitality retail consulting",
+    "Fashion technology consulting",
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Amanda Van As",
+    "jobTitle": "Fashion Industry Consultant and Brand Strategist",
+    "url": "https://avanashowroom.com/meet-the-founder"
+  },
+  "parentOrganization": {
     "@type": "Organization",
     "name": "AVANA Showroom",
     "url": "https://avanashowroom.com"
-  },
-  "description": "Hands-on consulting for fashion brands serious about scaling. Wholesale strategy, DTC and ecommerce, collection design, photography, Shopify, and AI strategy from sixteen years inside the fashion industry.",
-  "url": "https://avanashowroom.com/consulting",
-  "areaServed": "Worldwide",
-  "audience": {
-    "@type": "Audience",
-    "audienceType": "Fashion brands at any stage seeking hands-on strategy from an industry expert"
   }
 });
 
 export const Route = createFileRoute("/consulting")({
   head: () => ({
     meta: [
-      { title: "Consulting — AVANA Showroom" },
-      {
-        name: "description",
-        content:
-          "Hands-on consulting for fashion brands serious about scaling. Wholesale, DTC, collection direction, photography, Shopify, and AI strategy from sixteen years inside the industry.",
-      },
+      { title: PAGE_TITLE },
+      { name: "description", content: PAGE_DESCRIPTION },
       { name: "robots", content: "index, follow" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://avanashowroom.com/consulting" },
-      { property: "og:title", content: "Consulting — AVANA Showroom" },
-      { property: "og:description", content: "Hands-on consulting for fashion brands serious about scaling. Wholesale, DTC, Shopify, and AI strategy from sixteen years inside the industry." },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: PAGE_DESCRIPTION },
       { property: "og:image", content: "https://avanashowroom.com/consulting-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Consulting — AVANA Showroom" },
-      { name: "twitter:description", content: "Hands-on consulting for fashion brands serious about scaling." },
+      { name: "twitter:title", content: PAGE_TITLE },
+      { name: "twitter:description", content: PAGE_DESCRIPTION },
       { name: "twitter:image", content: "https://avanashowroom.com/consulting-image.png" },
     ],
     links: [{ rel: "canonical", href: "https://avanashowroom.com/consulting" }],
@@ -173,6 +321,21 @@ export const Route = createFileRoute("/consulting")({
 });
 
 // ── Page ──────────────────────────────────────────────────────────────────────
+
+const GOLD_DIVIDER = (
+  <div
+    aria-hidden
+    style={{
+      position: "relative",
+      zIndex: 10,
+      height: 160,
+      marginTop: -80,
+      marginBottom: -80,
+      background: "linear-gradient(to bottom, transparent 0%, rgba(184,144,46,0.12) 40%, rgba(184,144,46,0.16) 50%, rgba(184,144,46,0.12) 60%, transparent 100%)",
+      pointerEvents: "none",
+    }}
+  />
+);
 
 function ConsultingPage() {
   const formRef = React.useRef<HTMLElement>(null);
@@ -191,45 +354,12 @@ function ConsultingPage() {
       <TopNav showAtEnds background="color-mix(in oklab, #DDDBD7 85%, transparent)" />
       <main>
         <HeroSection onBook={openConsult} />
-        <div
-          aria-hidden
-          style={{
-            position: "relative",
-            zIndex: 10,
-            height: 160,
-            marginTop: -80,
-            marginBottom: -80,
-            background: "linear-gradient(to bottom, transparent 0%, rgba(184,144,46,0.12) 40%, rgba(184,144,46,0.16) 50%, rgba(184,144,46,0.12) 60%, transparent 100%)",
-            pointerEvents: "none",
-          }}
-        />
-        <OfferingsSection />
-        <div
-          aria-hidden
-          style={{
-            position: "relative",
-            zIndex: 10,
-            height: 160,
-            marginTop: -80,
-            marginBottom: -80,
-            background: "linear-gradient(to bottom, transparent 0%, rgba(184,144,46,0.12) 40%, rgba(184,144,46,0.16) 50%, rgba(184,144,46,0.12) 60%, transparent 100%)",
-            pointerEvents: "none",
-          }}
-        />
-        <AIProgramSection onBook={openConsult} />
-        <div
-          aria-hidden
-          style={{
-            position: "relative",
-            zIndex: 10,
-            height: 160,
-            marginTop: -80,
-            marginBottom: -80,
-            background: "linear-gradient(to bottom, transparent 0%, rgba(184,144,46,0.12) 40%, rgba(184,144,46,0.16) 50%, rgba(184,144,46,0.12) 60%, transparent 100%)",
-            pointerEvents: "none",
-          }}
-        />
-        <WhiteGloveSection onBook={openConsult} />
+        <CredibilitySection />
+        {GOLD_DIVIDER}
+        <ExpertiseSection />
+        <TechnologySection />
+        <WaysSection onBook={openConsult} />
+        <WhiteGloveSection />
         <RepresentationBand />
         <IntakeFormSection ref={formRef} />
       </main>
@@ -238,21 +368,62 @@ function ConsultingPage() {
   );
 }
 
+// Shared intro copy for the desktop and mobile hero layouts. The mobile headline is a
+// <p> so the page keeps a single crawlable h2 for it (desktop block is in the DOM too).
+const HERO_P: React.CSSProperties = { fontFamily: FONT_SANS, fontSize: "1.02rem", lineHeight: 1.85, color: WARM_GREY, margin: "0 0 1rem" };
+
+function HeroCopy({ onBook, mobile = false }: { onBook: (e: React.MouseEvent) => void; mobile?: boolean }) {
+  const Headline = mobile ? "p" : "h2";
+  return (
+    <>
+      <Reveal delay={0.06}>
+        <p style={{ ...EYEBROW, marginBottom: "1rem" }}>The Business of Fashion</p>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <Headline
+          style={{
+            fontFamily: ARCHIVO,
+            fontWeight: 800,
+            fontSize: mobile ? "clamp(1.7rem,7vw,2.3rem)" : "clamp(1.9rem,3.4vw,2.8rem)",
+            letterSpacing: "-0.025em",
+            lineHeight: 1.05,
+            color: FOREGROUND,
+            margin: "0 0 1.25rem",
+          }}
+        >
+          Building brands. Expanding markets. Shaping what's next.
+        </Headline>
+      </Reveal>
+      <Reveal delay={0.14}>
+        <div aria-hidden style={{ width: 62, height: 2, background: GOLD, margin: "0 0 1.75rem" }} />
+      </Reveal>
+      <Reveal delay={0.2}>
+        <div>
+          <p style={HERO_P}>I'm Amanda Van As, fashion industry consultant, entrepreneur and founder of AVANA Showroom.</p>
+          <p style={HERO_P}>For over 16 years, I've worked across the global fashion industry, from buying, product development and creative direction to international wholesale, commercial strategy and brand growth.</p>
+          <p style={HERO_P}>With more than $15 million in cumulative wholesale sales, my approach combines creative intuition, commercial intelligence and a deep understanding of how the fashion industry actually operates.</p>
+          <p style={HERO_P}>I work with founders, established brands, retailers, luxury hospitality businesses and technology companies seeking strategic direction, new commercial opportunities and a different perspective on the evolving business of fashion.</p>
+          <p style={HERO_P}>My engagements are selective, highly personal and tailored to the business in front of me.</p>
+          <p style={{ ...HERO_P, color: FOREGROUND, fontWeight: 700, margin: "0 0 2rem" }}>Real industry experience. Commercial perspective. Forward-thinking strategy.</p>
+        </div>
+      </Reveal>
+      <Reveal delay={0.26}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.25rem 2rem" }}>
+          <a href="#book" onClick={onBook} style={PRIMARY_BTN} {...goldHover}>
+            Book a Strategic Consultation
+          </a>
+          <a href="#expertise" className="gold-link type-caption" style={{ color: GOLD }}>
+            Explore My Expertise
+          </a>
+        </div>
+      </Reveal>
+    </>
+  );
+}
+
 // ── 1. HERO ───────────────────────────────────────────────────────────────────
 
 function HeroSection({ onBook }: { onBook: (e: React.MouseEvent) => void }) {
-  const h1Ref = React.useRef<HTMLHeadingElement>(null);
-  const [paraMaxW, setParaMaxW] = React.useState<string>("33rem");
-
-  React.useEffect(() => {
-    const measure = () => {
-      if (h1Ref.current) setParaMaxW(`${h1Ref.current.offsetWidth}px`);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
   return (
     <section
       className="relative w-full overflow-hidden"
@@ -269,7 +440,7 @@ function HeroSection({ onBook }: { onBook: (e: React.MouseEvent) => void }) {
       />
 
       {/* sr-only h1: single crawlable/accessible heading at all viewports */}
-      <h1 className="sr-only">Consulting with Amanda Van As: wholesale, ecommerce and AI strategy</h1>
+      <h1 className="sr-only">Fashion business consulting and brand strategy with Amanda Van As</h1>
 
       {/* ── Desktop: two-column grid ── */}
       <div
@@ -342,62 +513,8 @@ function HeroSection({ onBook }: { onBook: (e: React.MouseEvent) => void }) {
           </div>
 
           {/* Copy block */}
-          <div style={{ flex: 1 }}>
-            <Reveal delay={0.08}>
-              <h2
-                ref={h1Ref}
-                style={{
-                  fontFamily: ARCHIVO,
-                  fontWeight: 800,
-                  fontSize: "clamp(1.8rem,4vw,2.8rem)",
-                  letterSpacing: "-0.025em",
-                  lineHeight: 1.0,
-                  color: FOREGROUND,
-                  margin: "0 0 1rem",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                Are you ready to work!
-              </h2>
-            </Reveal>
-
-            {/* Gold rule */}
-            <Reveal delay={0.14}>
-              <div
-                aria-hidden
-                style={{
-                  width: 62,
-                  height: 2,
-                  background: GOLD,
-                  margin: "0 0 1.75rem",
-                }}
-              />
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div style={{ maxWidth: paraMaxW }}>
-                <p style={{ fontFamily: FONT_SANS, fontSize: "1.05rem", lineHeight: 1.9, color: WARM_GREY, margin: "0 0 1rem" }}>
-                  I take on two clients a quarter. That's it.<br />Two brands get my full attention, not a slice of it split across a roster.
-                </p>
-                <p style={{ fontFamily: FONT_SANS, fontSize: "1.05rem", lineHeight: 1.9, color: WARM_GREY, margin: "0 0 1rem" }}>
-                  For those two, you get sixteen years of operating judgment and $15M in sales applied directly to your business: wholesale, DTC, collection audit and direction, Shopify, or wherever AI actually fits. Real strategy from someone who has carried the number, not theorized about it.
-                </p>
-                <p style={{ fontFamily: FONT_SANS, fontSize: "1.05rem", lineHeight: 1.9, color: WARM_GREY, margin: "0 0 2rem", maxWidth: "none" }}>
-                  If you're building something serious and want that kind of focus, <strong>let's talk.</strong>
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.28}>
-              <a
-                href="#book"
-                onClick={onBook}
-                className="gold-link type-caption"
-                style={{ color: GOLD }}
-              >
-                Book an intro call
-              </a>
-            </Reveal>
+          <div style={{ flex: 1, maxWidth: "36rem" }}>
+            <HeroCopy onBook={onBook} />
           </div>
         </div>
 
@@ -494,68 +611,194 @@ function HeroSection({ onBook }: { onBook: (e: React.MouseEvent) => void }) {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <h2
-              style={{
-                fontFamily: ARCHIVO,
-                fontWeight: 800,
-                fontSize: "clamp(1.8rem,7vw,2.4rem)",
-                letterSpacing: "-0.025em",
-                lineHeight: 1.0,
-                color: FOREGROUND,
-                margin: "0 0 1rem",
-              }}
-            >
-              Hello.
-            </h2>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <div
-              aria-hidden
-              style={{ width: 62, height: 2, background: GOLD, margin: "0 0 1.5rem" }}
-            />
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <div>
-              <p style={{ fontFamily: FONT_SANS, fontSize: "1.05rem", lineHeight: 1.9, color: WARM_GREY, margin: "0 0 1rem" }}>
-                I take on two clients a quarter. That's it.<br />Two brands get my full attention, not a slice of it split across a roster.
-              </p>
-              <p style={{ fontFamily: FONT_SANS, fontSize: "1.05rem", lineHeight: 1.9, color: WARM_GREY, margin: "0 0 1rem" }}>
-                For those two, you get sixteen years of operating judgment and $15M in sales applied directly to your business: wholesale, DTC, collection audit and direction, Shopify, or wherever AI actually fits. Real strategy from someone who has carried the number, not theorized about it.
-              </p>
-              <p style={{ fontFamily: FONT_SANS, fontSize: "1.05rem", lineHeight: 1.9, color: WARM_GREY, margin: "0 0 1.75rem", maxWidth: "none" }}>
-                If you're building something serious and want that kind of focus,<br /><strong>let's talk.</strong>
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.26}>
-            <a
-              href="#book"
-              onClick={onBook}
-              className="gold-link type-caption"
-              style={{ color: GOLD }}
-            >
-              Book an intro call
-            </a>
-          </Reveal>
+          <HeroCopy onBook={onBook} mobile />
         </div>
       </div>
     </section>
   );
 }
 
-// ── 2. OFFERINGS ──────────────────────────────────────────────────────────────
+// ── Shared section styles ─────────────────────────────────────────────────────
 
-function OfferingsSection() {
+const SECTION_H2: React.CSSProperties = {
+  fontFamily: ARCHIVO,
+  fontWeight: 800,
+  fontSize: "clamp(1.5rem, 2.8vw, 2.4rem)",
+  letterSpacing: "-0.02em",
+  lineHeight: 1.1,
+  color: FOREGROUND,
+  margin: "0 0 1.25rem",
+};
+
+const BODY_P: React.CSSProperties = {
+  fontFamily: FONT_SANS,
+  fontSize: "clamp(0.92rem, 1.05vw, 1rem)",
+  lineHeight: 1.85,
+  color: WARM_GREY,
+  margin: "0 0 1rem",
+};
+
+const FOCUS_LABEL: React.CSSProperties = {
+  fontFamily: FONT_SANS,
+  fontSize: "0.6rem",
+  letterSpacing: "0.32em",
+  textTransform: "uppercase",
+  color: GOLD,
+  margin: "0 0 0.6rem",
+};
+
+function FocusList({ items, color = WARM_GREY }: { items: string[]; color?: string }) {
   return (
-    <section
-      className="relative w-full"
-      style={{ backgroundColor: CANVAS }}
-    >
-      {/* Grain */}
+    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+      {items.map((item) => (
+        <li
+          key={item}
+          style={{
+            fontFamily: FONT_SANS,
+            fontSize: "0.86rem",
+            lineHeight: 1.6,
+            color,
+            paddingLeft: "1rem",
+            position: "relative",
+          }}
+        >
+          <span aria-hidden style={{ position: "absolute", left: 0, top: "0.72em", width: 6, height: 1, background: GOLD }} />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const PRIMARY_BTN: React.CSSProperties = {
+  display: "inline-block",
+  fontFamily: FONT_SANS,
+  fontSize: "0.72rem",
+  fontWeight: 700,
+  letterSpacing: "0.24em",
+  textTransform: "uppercase",
+  color: FOREGROUND,
+  background: GOLD,
+  border: "none",
+  padding: "15px 30px",
+  cursor: "pointer",
+  textDecoration: "none",
+  transition: "background 0.25s ease",
+};
+
+const goldHover = {
+  onMouseEnter: (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.background = "#E8C36A"; },
+  onMouseLeave: (e: React.MouseEvent<HTMLElement>) => { e.currentTarget.style.background = GOLD; },
+};
+
+// ── 2. EXPERIENCE & COMMERCIAL CREDIBILITY ───────────────────────────────────
+
+const STATS = [
+  { value: "16+ Years", label: "Fashion industry experience" },
+  { value: "$15M+", label: "Cumulative wholesale sales" },
+  { value: "Global Network", label: "International retail, distribution and hospitality relationships" },
+];
+
+const RELATIONSHIPS = ["NET-A-PORTER", "Revolve", "Selfridges", "Bloomingdale's", "One&Only"];
+
+function CredibilitySection() {
+  return (
+    <section className="relative w-full" style={{ backgroundColor: CANVAS }}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-multiply"
+        style={{ backgroundImage: GRAIN }}
+      />
+      <div className="relative mx-auto max-w-[1140px] px-8 py-14 md:px-16 md:py-20">
+        <Reveal delay={0}>
+          <p style={EYEBROW} className="mb-10">Experience</p>
+        </Reveal>
+
+        <div
+          className="grid grid-cols-1 md:grid-cols-3"
+          style={{ borderTop: "1px solid rgba(184,144,46,0.2)", borderBottom: "1px solid rgba(184,144,46,0.2)" }}
+        >
+          {STATS.map((s, i) => (
+            <Reveal key={s.value} delay={0.06 * i}>
+              <div
+                className={`py-8 md:py-10 md:px-8 ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""} ${i === 0 ? "md:pl-0" : ""}`}
+                style={{ borderColor: "rgba(184,144,46,0.2)" }}
+              >
+                <p
+                  style={{
+                    fontFamily: ARCHIVO,
+                    fontWeight: 800,
+                    fontSize: "clamp(1.7rem, 3vw, 2.5rem)",
+                    letterSpacing: "-0.02em",
+                    lineHeight: 1,
+                    textTransform: "uppercase",
+                    background: GOLD_GRADIENT,
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    margin: "0 0 0.75rem",
+                  }}
+                >
+                  {s.value}
+                </p>
+                <p style={{ fontFamily: FONT_SANS, fontSize: "0.86rem", lineHeight: 1.6, color: WARM_GREY, margin: 0, maxWidth: "26ch" }}>
+                  {s.label}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-[0.35fr_1fr] md:gap-12">
+          <div />
+          <div>
+            <Reveal delay={0.05}>
+              <p style={BODY_P}>
+                My experience spans the entire fashion business lifecycle, from identifying a market opportunity and developing a collection to establishing its pricing, positioning, distribution and long-term commercial strategy.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p style={BODY_P}>
+                Throughout my career, I've worked with emerging designers, established fashion businesses, international retailers and luxury hospitality destinations.
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <p style={{ ...FOCUS_LABEL, marginTop: "2rem" }}>Selected retail and hospitality relationships</p>
+              <p
+                style={{
+                  fontFamily: ARCHIVO,
+                  fontWeight: 700,
+                  fontSize: "clamp(0.85rem, 1.2vw, 1rem)",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: FOREGROUND,
+                  lineHeight: 1.6,
+                  margin: 0,
+                  display: "flex",
+                  flexWrap: "wrap",
+                  rowGap: "0.4rem",
+                }}
+              >
+                {RELATIONSHIPS.map((r, i) => (
+                  <span key={r} style={{ whiteSpace: "nowrap" }}>
+                    {i > 0 && <span aria-hidden style={{ color: GOLD, margin: "0 0.75em" }}>·</span>}
+                    {r}{i < RELATIONSHIPS.length - 1 ? " " : ""}
+                  </span>
+                ))}
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── 3. CONSULTING EXPERTISE ──────────────────────────────────────────────────
+
+function ExpertiseSection() {
+  return (
+    <section id="expertise" className="relative w-full scroll-mt-28" style={{ backgroundColor: CANVAS }}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-multiply"
@@ -564,122 +807,57 @@ function OfferingsSection() {
 
       <div className="relative mx-auto max-w-[1140px] px-8 py-12 md:px-16 md:py-20">
         <Reveal delay={0}>
-          <p style={EYEBROW} className="mb-10">
-            What I Work On
-          </p>
+          <h2 style={{ ...EYEBROW, fontWeight: 400, margin: 0 }} className="mb-10">Consulting Expertise</h2>
         </Reveal>
 
         <div>
-          {OFFERINGS.map((o, i) => (
-            <Reveal key={o.n} delay={0.07 * i}>
+          {EXPERTISE.map((o, i) => (
+            <Reveal key={o.n} delay={0.04 * i}>
               <div
+                className="grid grid-cols-1 gap-4 md:grid-cols-[0.35fr_1fr] md:gap-12"
                 style={{
                   borderTop: i === 0 ? "1px solid rgba(184,144,46,0.2)" : undefined,
                   borderBottom: "1px solid rgba(184,144,46,0.2)",
                   padding: "2rem 0",
                 }}
               >
-                {/* Desktop: 2-col */}
-                <div className="hidden md:grid" style={{ gridTemplateColumns: "0.35fr 1fr", gap: "3rem", alignItems: "start" }}>
-                  <div>
-                    <span
-                      style={{
-                        fontFamily: ARCHIVO,
-                        fontWeight: 700,
-                        fontSize: "0.65rem",
-                        letterSpacing: "0.25em",
-                        color: GOLD,
-                        display: "block",
-                        marginBottom: "0.6rem",
-                      }}
-                    >
-                      {o.n}
-                    </span>
-                    <h2
-                      style={{
-                        fontFamily: ARCHIVO,
-                        fontWeight: 800,
-                        fontSize: "1.1rem",
-                        letterSpacing: "-0.01em",
-                        lineHeight: 1.2,
-                        color: FOREGROUND,
-                        margin: 0,
-                      }}
-                    >
-                      {o.title}
-                    </h2>
-                  </div>
-                  <div>
-                    <p
-                      style={{
-                        fontFamily: FONT_SANS,
-                        fontSize: "0.975rem",
-                        lineHeight: 1.85,
-                        color: WARM_GREY,
-                        margin: o.linkTo ? "0 0 0.75rem" : 0,
-                      }}
-                    >
-                      {o.body}
-                    </p>
-                    {o.linkTo && o.linkLabel && (
-                      <Link
-                        to={o.linkTo as "/ai-by-avana"}
-                        className="gold-link type-caption"
-                        style={{ color: GOLD }}
-                      >
-                        {o.linkLabel}
-                      </Link>
-                    )}
-                  </div>
-                </div>
-
-                {/* Mobile: stacked */}
-                <div className="md:hidden">
-                  <div style={{ display: "flex", alignItems: "baseline", gap: "0.75rem", marginBottom: "0.5rem" }}>
-                    <span
-                      style={{
-                        fontFamily: ARCHIVO,
-                        fontWeight: 700,
-                        fontSize: "0.65rem",
-                        letterSpacing: "0.25em",
-                        color: GOLD,
-                      }}
-                    >
-                      {o.n}
-                    </span>
-                    <h2
-                      style={{
-                        fontFamily: ARCHIVO,
-                        fontWeight: 800,
-                        fontSize: "1rem",
-                        letterSpacing: "-0.01em",
-                        color: FOREGROUND,
-                        margin: 0,
-                      }}
-                    >
-                      {o.title}
-                    </h2>
-                  </div>
-                  <p
+                <div className="flex items-baseline gap-3 md:block">
+                  <span
+                    className="md:mb-2.5 md:block"
+                    style={{ fontFamily: ARCHIVO, fontWeight: 700, fontSize: "0.65rem", letterSpacing: "0.25em", color: GOLD }}
+                  >
+                    {o.n}
+                  </span>
+                  <h3
                     style={{
-                      fontFamily: FONT_SANS,
-                      fontSize: "0.9rem",
-                      lineHeight: 1.8,
-                      color: WARM_GREY,
-                      margin: o.linkTo ? "0 0 0.6rem" : 0,
+                      fontFamily: ARCHIVO,
+                      fontWeight: 800,
+                      fontSize: "1.1rem",
+                      letterSpacing: "-0.01em",
+                      lineHeight: 1.2,
+                      color: FOREGROUND,
+                      margin: 0,
                     }}
                   >
-                    {o.body}
+                    {o.title}
+                  </h3>
+                </div>
+                <div>
+                  <p
+                    style={{
+                      fontFamily: ARCHIVO,
+                      fontWeight: 600,
+                      fontSize: "1.02rem",
+                      lineHeight: 1.5,
+                      color: FOREGROUND,
+                      margin: "0 0 0.75rem",
+                    }}
+                  >
+                    {o.lead}
                   </p>
-                  {o.linkTo && o.linkLabel && (
-                    <Link
-                      to={o.linkTo as "/ai-by-avana"}
-                      className="gold-link type-caption"
-                      style={{ color: GOLD }}
-                    >
-                      {o.linkLabel}
-                    </Link>
-                  )}
+                  <p style={{ ...BODY_P, fontSize: "0.95rem", margin: "0 0 1.25rem" }}>{o.body}</p>
+                  <p style={FOCUS_LABEL}>Areas of focus</p>
+                  <FocusList items={o.focus} />
                 </div>
               </div>
             </Reveal>
@@ -690,205 +868,176 @@ function OfferingsSection() {
   );
 }
 
-// ── 3. AI IMPLEMENTATION PROGRAM ─────────────────────────────────────────────
+// ── 4. TECHNOLOGY & INNOVATION ───────────────────────────────────────────────
 
-function AIProgramSection({ onBook }: { onBook: (e: React.MouseEvent) => void }) {
-  const AI_BG = "#1C1813";
-  const AI_HEAD = "#F7F4EF";
-  const AI_BODY = "rgba(247,244,239,0.68)";
-  const AI_MUTED = "rgba(247,244,239,0.42)";
-  const AI_CANVAS = CANVAS;
-
-  const pillStyle: React.CSSProperties = {
-    display: "inline-block",
-    fontFamily: FONT_SANS,
-    fontSize: "0.6rem",
-    letterSpacing: "0.32em",
-    textTransform: "uppercase",
-    color: GOLD,
-    border: "1px solid rgba(184,144,46,0.35)",
-    padding: "5px 12px",
-    marginBottom: "1.75rem",
-  };
-
-  const blockStyle: React.CSSProperties = {
-    borderTop: "1px solid rgba(184,144,46,0.18)",
-    paddingTop: "1.5rem",
-    marginTop: "1.5rem",
-  };
-
-  const blockLabelStyle: React.CSSProperties = {
-    fontFamily: ARCHIVO,
-    fontWeight: 700,
-    fontSize: "0.72rem",
-    letterSpacing: "0.22em",
-    textTransform: "uppercase",
-    color: AI_HEAD,
-    marginBottom: "0.5rem",
-  };
-
-  const blockBodyStyle: React.CSSProperties = {
-    fontFamily: FONT_SANS,
-    fontSize: "0.92rem",
-    lineHeight: 1.8,
-    color: AI_BODY,
-    margin: 0,
-  };
-
-  const CTAprimary: React.CSSProperties = {
-    display: "inline-block",
-    fontFamily: FONT_SANS,
-    fontSize: "0.72rem",
-    fontWeight: 700,
-    letterSpacing: "0.24em",
-    textTransform: "uppercase",
-    color: FOREGROUND,
-    background: GOLD,
-    border: "none",
-    padding: "14px 28px",
-    cursor: "pointer",
-    textDecoration: "none",
-    transition: "background 0.25s ease",
-  };
-
-  const CTAsecondary: React.CSSProperties = {
-    fontFamily: FONT_SANS,
-    fontSize: "0.8rem",
-    color: GOLD,
-    textDecoration: "none",
-    letterSpacing: "0.06em",
-    borderBottom: "1px solid rgba(184,144,46,0.35)",
-    paddingBottom: "2px",
-    transition: "border-color 0.25s ease",
-  };
+function TechnologySection() {
+  const BG = "#1C1813";
+  const HEAD = "#F7F4EF";
+  const BODY = "rgba(247,244,239,0.68)";
 
   return (
-    <section
-      className="relative w-full"
-      style={{ backgroundColor: AI_BG }}
-    >
+    <section id="technology" className="relative w-full scroll-mt-28" style={{ backgroundColor: BG }}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
         style={{ backgroundImage: GRAIN }}
       />
 
-      <div className="relative mx-auto max-w-[1140px] px-8 py-12 md:px-16 md:py-20">
+      <div className="relative mx-auto max-w-[1140px] px-8 py-14 md:px-16 md:py-24">
         <Reveal delay={0}>
-          <span style={pillStyle}>A Structured Program</span>
+          <span
+            style={{
+              display: "inline-block",
+              fontFamily: FONT_SANS,
+              fontSize: "0.6rem",
+              letterSpacing: "0.32em",
+              textTransform: "uppercase",
+              color: GOLD,
+              border: "1px solid rgba(184,144,46,0.35)",
+              padding: "5px 12px",
+              marginBottom: "1.75rem",
+            }}
+          >
+            The Future of Fashion
+          </span>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-20">
-          {/* Left: headline + lead + CTAs */}
           <div>
             <Reveal delay={0.04}>
-              <h2
-                style={{
-                  fontFamily: ARCHIVO,
-                  fontWeight: 800,
-                  fontSize: "clamp(1.5rem, 2.8vw, 2.4rem)",
-                  letterSpacing: "-0.02em",
-                  lineHeight: 1.1,
-                  color: AI_HEAD,
-                  margin: "0 0 1.25rem",
-                }}
-              >
-                Bring AI in-house.<br />With someone who has already done it.
-              </h2>
+              <h2 style={{ ...SECTION_H2, color: HEAD }}>Where creativity, commerce and technology converge.</h2>
             </Reveal>
-
             <Reveal delay={0.08}>
-              <p
-                style={{
-                  fontFamily: FONT_SANS,
-                  fontSize: "clamp(0.9rem, 1.05vw, 1rem)",
-                  lineHeight: 1.85,
-                  color: AI_BODY,
-                  margin: "0 0 2rem",
-                }}
-              >
-                Not everyone wants their operation run for them.<br />Some founders and teams want the capability inside the building. This is a guided program that teaches you and your team to actually use AI in your business, paired with my oversight while you roll it out, so it sticks instead of stalling after the first week.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <p
-                style={{
-                  fontFamily: FONT_SANS,
-                  fontSize: "0.88rem",
-                  fontStyle: "italic",
-                  color: AI_BODY,
-                  margin: "0 0 2rem",
-                }}
-              >
-                Learn to run it yourself. Or, if you'd rather have a white glove experience, I'll run it for you.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.18}>
-              <p
-                style={{
-                  fontFamily: FONT_SANS,
-                  fontSize: "0.72rem",
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  color: AI_MUTED,
-                  margin: "0 0 1.5rem",
-                }}
-              >
-                Custom-scoped by team size and goals.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "1rem", alignItems: "flex-start" }}>
-                <button
-                  onClick={onBook}
-                  style={CTAprimary}
-                  onMouseEnter={e => { e.currentTarget.style.background = "#E8C36A"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = GOLD; }}
-                >
-                  Talk about a program →
-                </button>
-                <Link
-                  to="/ai-by-avana"
-                  style={CTAsecondary}
-                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "#E8C36A"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(184,144,46,0.35)"; }}
-                >
-                  Or see the done-for-you system →
-                </Link>
+              <div>
+                <p style={{ ...BODY_P, color: BODY }}>The fashion industry is undergoing a fundamental transformation.</p>
+                <p style={{ ...BODY_P, color: BODY }}>
+                  Artificial intelligence, emerging technologies and evolving business models are reshaping how brands are created, operated, marketed and brought to market.
+                </p>
+                <p style={{ ...BODY_P, color: BODY }}>
+                  My interest lies in what these changes mean for the business of fashion: where technology creates genuine commercial value, where traditional systems are no longer serving the industry and where entirely new opportunities are emerging.
+                </p>
+                <p style={{ ...BODY_P, color: BODY }}>
+                  With a background in international wholesale, brand development, product strategy and commercial operations, I approach innovation through the realities of the industry rather than technology in isolation.
+                </p>
+                <p style={{ ...BODY_P, color: BODY, margin: 0 }}>
+                  I work with fashion businesses, founders and technology companies exploring how to build better products, smarter businesses and more effective ways of connecting with global markets.
+                </p>
               </div>
             </Reveal>
           </div>
 
-          {/* Right: three pillars */}
           <div>
-            <Reveal delay={0.06}>
-              <div style={blockStyle}>
-                <p style={blockLabelStyle}>Train</p>
-                <p style={blockBodyStyle}>
-                  Practical, hands-on sessions for you or your team: where AI fits in a fashion brand, the workflows worth automating first, and how to actually operate the tools. Built around how fashion works, not generic prompts.
-                </p>
+            <Reveal delay={0.1}>
+              <div style={{ borderTop: "1px solid rgba(184,144,46,0.18)", paddingTop: "1.5rem" }}>
+                <p style={FOCUS_LABEL}>Areas of focus</p>
+                <FocusList items={TECH_FOCUS} color={BODY} />
               </div>
             </Reveal>
 
-            <Reveal delay={0.12}>
-              <div style={blockStyle}>
-                <p style={blockLabelStyle}>Implement</p>
-                <p style={blockBodyStyle}>
-                  We put it to work on your real store and your real data, not slideware. You build the first workflows with me, not after me.
+            <Reveal delay={0.16}>
+              <div style={{ borderTop: "1px solid rgba(184,144,46,0.18)", paddingTop: "1.5rem", marginTop: "2rem" }}>
+                <p
+                  style={{
+                    fontFamily: ARCHIVO,
+                    fontWeight: 700,
+                    fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)",
+                    lineHeight: 1.4,
+                    color: HEAD,
+                    margin: "0 0 1.75rem",
+                  }}
+                >
+                  Technology should strengthen a business, not become the business.
                 </p>
+                <a href="#book" style={PRIMARY_BTN} {...goldHover}>
+                  Explore Advisory & Collaboration Opportunities
+                </a>
               </div>
             </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-            <Reveal delay={0.18}>
-              <div style={blockStyle}>
-                <p style={blockLabelStyle}>Oversee</p>
-                <p style={blockBodyStyle}>
-                  I stay on through the rollout. We review what is working, fix what is not, and make sure the team keeps using it after the energy of week one fades.
-                </p>
-              </div>
+// ── 5. WAYS TO WORK TOGETHER ─────────────────────────────────────────────────
+
+function WaysSection({ onBook }: { onBook: (e: React.MouseEvent) => void }) {
+  return (
+    <section id="ways-to-work" className="relative w-full scroll-mt-28" style={{ backgroundColor: CANVAS }}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-multiply"
+        style={{ backgroundImage: GRAIN }}
+      />
+
+      <div className="relative mx-auto max-w-[1140px] px-8 py-14 md:px-16 md:py-24">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[0.35fr_1fr] md:gap-12">
+          <div>
+            <Reveal delay={0}>
+              <p style={EYEBROW} className="mb-4">Ways to Work Together</p>
+            </Reveal>
+            <Reveal delay={0.04}>
+              <h2 style={SECTION_H2}>Expertise, on your terms.</h2>
+            </Reveal>
+          </div>
+          <div>
+            <Reveal delay={0.08}>
+              <p style={{ ...BODY_P, margin: "0 0 2rem" }}>
+                Every business is at a different stage. My consulting engagements are structured around what you actually need, whether that is an experienced outside perspective, a defined commercial strategy or ongoing strategic guidance.
+              </p>
+            </Reveal>
+
+            {WAYS.map((w, i) => (
+              <Reveal key={w.title} delay={0.04 * i}>
+                <div
+                  style={{
+                    borderTop: "1px solid rgba(184,144,46,0.2)",
+                    borderBottom: i === WAYS.length - 1 ? "1px solid rgba(184,144,46,0.2)" : undefined,
+                    padding: "1.6rem 0",
+                  }}
+                >
+                  <h3
+                    style={{
+                      fontFamily: ARCHIVO,
+                      fontWeight: 800,
+                      fontSize: "1.02rem",
+                      letterSpacing: "-0.01em",
+                      color: FOREGROUND,
+                      margin: "0 0 0.5rem",
+                    }}
+                  >
+                    {w.title}
+                  </h3>
+                  <p style={{ ...BODY_P, fontSize: "0.95rem", margin: w.note ? "0 0 0.75rem" : 0 }}>{w.body}</p>
+                  {w.note && (
+                    <p style={{ fontFamily: FONT_SANS, fontSize: "0.9rem", fontWeight: 700, color: FOREGROUND, margin: w.book ? "0 0 1rem" : 0 }}>
+                      {w.note}
+                    </p>
+                  )}
+                  {w.book && (
+                    <a href="#book" onClick={onBook} className="gold-link type-caption" style={{ color: GOLD }}>
+                      Book a Strategic Consultation
+                    </a>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+
+            <Reveal delay={0.1}>
+              <p
+                style={{
+                  fontFamily: FONT_SANS,
+                  fontSize: "0.7rem",
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  color: "rgba(74,69,64,0.6)",
+                  margin: "1.75rem 0 0",
+                  lineHeight: 1.7,
+                }}
+              >
+                All engagements beyond the initial consultation are individually scoped.
+              </p>
             </Reveal>
           </div>
         </div>
@@ -899,7 +1048,7 @@ function AIProgramSection({ onBook }: { onBook: (e: React.MouseEvent) => void })
 
 // ── 4. WHITE-GLOVE CREATIVE (CAPSTONE) ───────────────────────────────────────
 
-function WhiteGloveSection({ onBook }: { onBook: (e: React.MouseEvent) => void }) {
+function WhiteGloveSection() {
   const PANEL_BG = CANVAS;
   const CREAM_WG = FOREGROUND;
   const CREAM_DIM_WG = WARM_GREY;
@@ -940,7 +1089,8 @@ function WhiteGloveSection({ onBook }: { onBook: (e: React.MouseEvent) => void }
 
   return (
     <section
-      className="relative w-full overflow-hidden"
+      id="white-glove"
+      className="relative w-full overflow-hidden scroll-mt-28"
       style={{ backgroundColor: PANEL_BG }}
     >
       {/* Grain on light */}
@@ -979,39 +1129,25 @@ function WhiteGloveSection({ onBook }: { onBook: (e: React.MouseEvent) => void }
                   margin: "0 0 1.5rem",
                 }}
               >
-                You bring the vision.<br />I bring sixteen years of making it real.
+                From concept to collection.
               </h2>
             </Reveal>
 
             <Reveal delay={0.09}>
-              <p
-                style={{
-                  fontFamily: FONT_SANS,
-                  fontSize: "clamp(0.9rem, 1.05vw, 1rem)",
-                  lineHeight: 1.85,
-                  color: CREAM_DIM_WG,
-                  margin: "0 0 2rem",
-                }}
-              >
-                The deepest way to work with me. For brands that want a collection built, not just advised on, and for creators with an audience who are ready to launch a line of their own. I design it, source it, and produce it with you, the same way I have moved $15M of product into the world's best retailers. Not a deck. Actual product, made to sell.
-              </p>
+              <div>
+                <p style={{ ...BODY_P, color: CREAM_DIM_WG }}>
+                  For businesses seeking more than strategic direction, I take on a select number of creative and product development engagements.
+                </p>
+                <p style={{ ...BODY_P, color: CREAM_DIM_WG }}>
+                  From initial concept, positioning and assortment development through design, sourcing, sampling and production, I bring both a creative eye and the commercial experience needed to develop product with purpose.
+                </p>
+                <p style={{ ...BODY_P, color: CREAM_DIM_WG, margin: "0 0 1.75rem" }}>
+                  Whether you're expanding an existing brand, launching a new collection, creating a private label offering or bringing a new business concept to life, the objective is the same: beautiful product with a reason to exist and a market to serve.
+                </p>
+              </div>
             </Reveal>
 
             <Reveal delay={0.16}>
-              <p
-                style={{
-                  fontFamily: FONT_SANS,
-                  fontSize: "0.88rem",
-                  fontStyle: "italic",
-                  color: CREAM_DIM_WG,
-                  margin: "0 0 0.6rem",
-                }}
-              >
-                I only take a small number of these a year, by design.<br />This is the work I protect my calendar for.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.2}>
               <p
                 style={{
                   fontFamily: FONT_SANS,
@@ -1022,32 +1158,14 @@ function WhiteGloveSection({ onBook }: { onBook: (e: React.MouseEvent) => void }
                   margin: "0 0 2rem",
                 }}
               >
-                Scoped per project. Selective by capacity.
+                Selectively undertaken. Individually scoped.
               </p>
             </Reveal>
 
-            <Reveal delay={0.24}>
-              <button
-                onClick={onBook}
-                style={{
-                  display: "inline-block",
-                  fontFamily: FONT_SANS,
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.24em",
-                  textTransform: "uppercase",
-                  color: FOREGROUND,
-                  background: GOLD,
-                  border: "none",
-                  padding: "15px 32px",
-                  cursor: "pointer",
-                  transition: "background 0.25s ease",
-                }}
-                onMouseEnter={e => { e.currentTarget.style.background = "#E8C36A"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = GOLD; }}
-              >
-                Start a conversation →
-              </button>
+            <Reveal delay={0.22}>
+              <a href="#book" style={PRIMARY_BTN} {...goldHover}>
+                Discuss Your Project
+              </a>
             </Reveal>
           </div>
 
@@ -1055,27 +1173,27 @@ function WhiteGloveSection({ onBook }: { onBook: (e: React.MouseEvent) => void }
           <div>
             <Reveal delay={0.07}>
               <div style={{ ...blockStyle, marginTop: 0, borderTop: "none", paddingTop: 0 }}>
-                <p style={blockLabelStyle}>For your brand</p>
+                <p style={blockLabelStyle}>For Established Brands</p>
                 <p style={blockBodyStyle}>
-                  A full collection designed and developed end to end: line plan, design, sourcing, sampling, production. The commercial eye that decides what gets made, not just what looks good.
+                  Collection development, new product categories, creative direction and commercially driven product innovation.
                 </p>
               </div>
             </Reveal>
 
             <Reveal delay={0.13}>
               <div style={blockStyle}>
-                <p style={blockLabelStyle}>For creators</p>
+                <p style={blockLabelStyle}>For Founders & Creators</p>
                 <p style={blockBodyStyle}>
-                  You have the audience, I build the product. Your own line, designed and produced properly, positioned to sell to your people and to retailers, not merch.
+                  Translating an idea, audience or personal brand into a considered, commercially viable product offering.
                 </p>
               </div>
             </Reveal>
 
             <Reveal delay={0.19}>
               <div style={blockStyle}>
-                <p style={blockLabelStyle}>Private label</p>
+                <p style={blockLabelStyle}>Private Label & Hospitality</p>
                 <p style={blockBodyStyle}>
-                  Branded product made for you, under your name, to a standard that earns a place in luxury retail.
+                  Bespoke product development, exclusive collections and branded merchandise for luxury hospitality businesses, resorts and retailers.
                 </p>
               </div>
             </Reveal>
@@ -1100,7 +1218,8 @@ function WhiteGloveSection({ onBook }: { onBook: (e: React.MouseEvent) => void }
 function RepresentationBand() {
   return (
     <section
-      className="relative w-full overflow-hidden"
+      id="representation"
+      className="relative w-full overflow-hidden scroll-mt-28"
       style={{ backgroundColor: FOREGROUND }}
     >
       {/* Subtle grain on dark */}
@@ -1138,26 +1257,25 @@ function RepresentationBand() {
                   margin: "0 0 1.25rem",
                 }}
               >
-                Brand Representation
+                International Brand Representation
               </h2>
             </Reveal>
 
             <Reveal delay={0.15}>
-              <p
-                style={{
-                  fontFamily: FONT_SANS,
-                  fontSize: "clamp(0.9rem, 1.1vw, 1rem)",
-                  lineHeight: 1.85,
-                  color: "rgba(247,244,239,0.72)",
-                  maxWidth: "66ch",
-                  margin: "0 0 2rem",
-                }}
-              >
-                We represent a curated portfolio of resortwear brands in wholesale
-                markets worldwide. If your brand is the right fit for the AVANA Showroom,
-                placement in our portfolio means access to our buyer network, our campaign
-                library, and the marketing that goes to work for every stockist we sign.
-              </p>
+              <div style={{ marginBottom: "2rem" }}>
+                <p style={{ fontFamily: FONT_SANS, fontSize: "clamp(0.9rem, 1.1vw, 1rem)", lineHeight: 1.85, color: "rgba(247,244,239,0.72)", maxWidth: "66ch", margin: "0 0 1rem" }}>
+                  Through AVANA Showroom, we represent a curated portfolio of distinctive fashion and resortwear brands across international wholesale markets.
+                </p>
+                <p style={{ fontFamily: FONT_SANS, fontSize: "clamp(0.9rem, 1.1vw, 1rem)", lineHeight: 1.85, color: "rgba(247,244,239,0.72)", maxWidth: "66ch", margin: "0 0 1rem" }}>
+                  Our focus is on strategic retail placement, long-term buyer relationships and distribution that protects the integrity and positioning of each brand.
+                </p>
+                <p style={{ fontFamily: FONT_SANS, fontSize: "clamp(0.9rem, 1.1vw, 1rem)", lineHeight: 1.85, color: "rgba(247,244,239,0.72)", maxWidth: "66ch", margin: "0 0 1rem" }}>
+                  Representation is selective and based on commercial readiness, market opportunity and alignment with our portfolio.
+                </p>
+                <p style={{ ...{ fontFamily: FONT_SANS, fontSize: "clamp(0.9rem, 1.1vw, 1rem)", lineHeight: 1.85, color: "rgba(247,244,239,0.72)", maxWidth: "66ch", margin: "0 0 1rem" }, color: "#F7F4EF", margin: 0 }}>
+                  Consulting engagements are available independently of showroom representation.
+                </p>
+              </div>
             </Reveal>
 
             <Reveal delay={0.22}>
@@ -1166,7 +1284,7 @@ function RepresentationBand() {
                 className="gold-link type-caption"
                 style={{ color: GOLD }}
               >
-                Apply for representation
+                Apply for Representation
               </a>
             </Reveal>
           </div>
@@ -1196,6 +1314,7 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
     message: "",
   });
   const [selectedAreas, setSelectedAreas] = useState<string[]>([]);
+  const [engagement, setEngagement] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -1238,7 +1357,11 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
         brand_name: data.brand_name,
         website: data.website,
         areas: selectedAreas.length > 0 ? selectedAreas.join(", ") : null,
-        message: data.message || null,
+        // No dedicated column yet: preferred engagement is stored as a labelled first line of
+        // `message`. To split it out later, add an engagement_type text column and write it here.
+        message: [engagement ? `Preferred engagement: ${engagement}` : null, data.message || null]
+          .filter(Boolean)
+          .join("\n\n") || null,
       });
 
     setSubmitting(false);
@@ -1258,6 +1381,11 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
               row('Name', `${data.first_name} ${data.last_name}`),
               row('Brand', data.brand_name),
               row('Email', data.email),
+              row('WhatsApp', data.whatsapp),
+              row('Website', data.website),
+              row('Focus Areas', selectedAreas.length > 0 ? selectedAreas.join(', ') : null),
+              row('Preferred Engagement', engagement),
+              row('Message', data.message || null),
               row('Error', dbError.message),
             ]),
           },
@@ -1277,6 +1405,7 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
             row('WhatsApp', data.whatsapp),
             row('Website', data.website || null),
             row('Focus Areas', selectedAreas.length > 0 ? selectedAreas.join(', ') : null),
+            row('Preferred Engagement', engagement),
             row('Message', data.message || null),
           ]),
         },
@@ -1338,56 +1467,44 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
               letterSpacing: "-0.02em",
               lineHeight: 1.08,
               color: FOREGROUND,
-              margin: "0 0 0.75rem",
+              margin: "0 0 0.5rem",
             }}
           >
-            Book an intro call
+            Let's talk business.
           </h2>
         </Reveal>
 
         <Reveal delay={0.12}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.75rem" }}>
-            <span
-              style={{
-                display: "inline-block",
-                fontFamily: FONT_SANS,
-                fontSize: "0.65rem",
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: FOREGROUND,
-                background: GOLD_GRADIENT,
-                padding: "5px 12px",
-                borderRadius: 0,
-              }}
-            >
-              $500
-            </span>
-            <span
-              style={{
-                fontFamily: FONT_SANS,
-                fontSize: "0.82rem",
-                color: WARM_GREY,
-              }}
-            >
-              credited in full toward your engagement
-            </span>
-          </div>
+          <h3
+            style={{
+              fontFamily: FONT_SANS,
+              fontSize: "0.78rem",
+              fontWeight: 700,
+              letterSpacing: "0.22em",
+              textTransform: "uppercase",
+              color: GOLD,
+              margin: "0 0 1.5rem",
+            }}
+          >
+            Book a Strategic Consultation
+          </h3>
         </Reveal>
 
         <Reveal delay={0.16}>
-          <p
-            style={{
-              fontFamily: FONT_SANS,
-              fontSize: "0.9rem",
-              lineHeight: 1.8,
-              color: WARM_GREY,
-              maxWidth: "none",
-              margin: "0 0 2.5rem",
-            }}
-          >
-            A 60-minute working session. I'll review your brand before we speak.<br />
-            If we're aligned, we scope the engagement and the $500 applies.
-          </p>
+          <div style={{ margin: "0 0 2.5rem" }}>
+            <p style={{ ...BODY_P, fontSize: "0.95rem" }}>
+              A focused, 60-minute working session to evaluate your business, explore opportunities and identify your next strategic move.
+            </p>
+            <p style={{ ...BODY_P, fontSize: "0.95rem" }}>
+              I review your business before we speak, so our time together is spent on meaningful discussion rather than introductions.
+            </p>
+            <p style={{ ...BODY_P, fontSize: "0.95rem", color: FOREGROUND, fontWeight: 700 }}>
+              The consultation fee is $500, credited in full toward a subsequent consulting engagement.
+            </p>
+            <p style={{ ...BODY_P, fontSize: "0.95rem", margin: 0 }}>
+              Every application is reviewed personally.
+            </p>
+          </div>
         </Reveal>
 
         {done ? (
@@ -1501,7 +1618,7 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
               <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12">
                 <FieldBlock
                   id="brand_name"
-                  label="Brand Name"
+                  label="Brand / Company Name"
                   required
                   type="text"
                   autoComplete="organization"
@@ -1513,10 +1630,10 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
                 />
                 <FieldBlock
                   id="website"
-                  label="Website or Instagram"
-                  type="url"
+                  label="Website / Instagram / LinkedIn"
+                  type="text"
                   autoComplete="url"
-                  placeholder="yourbrand.com or @yourbrand"
+                  placeholder="yourbrand.com, @yourbrand or LinkedIn URL"
                   value={values.website}
                   onChange={update("website")}
                   onFocus={() => setFocusedField("website")}
@@ -1536,6 +1653,7 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
                       <button
                         key={area}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => toggleArea(area)}
                         style={{
                           minHeight: 44,
@@ -1559,10 +1677,48 @@ const IntakeFormSection = React.forwardRef<HTMLElement>((_, ref) => {
                 </div>
               </div>
 
+              {/* Preferred engagement (single choice, optional) */}
+              <div className="mt-10" role="radiogroup" aria-labelledby="engagement-label">
+                <span id="engagement-label" style={LABEL_STYLE}>
+                  Preferred type of engagement
+                  <span style={{ opacity: 0.5, marginLeft: "0.5em", letterSpacing: "0.1em" }}>optional</span>
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.5rem" }}>
+                  {ENGAGEMENT_TYPES.map((t) => {
+                    const active = engagement === t;
+                    return (
+                      <button
+                        key={t}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setEngagement(active ? null : t)}
+                        style={{
+                          minHeight: 44,
+                          padding: "8px 16px",
+                          fontFamily: FONT_SANS,
+                          fontSize: "0.72rem",
+                          letterSpacing: "0.14em",
+                          textTransform: "uppercase",
+                          border: active ? "1px solid " + GOLD : "1px solid rgba(74,69,64,0.25)",
+                          background: active ? "rgba(184,144,46,0.08)" : "transparent",
+                          color: active ? GOLD : WARM_GREY,
+                          borderRadius: 0,
+                          cursor: "pointer",
+                          transition: "all 0.25s ease",
+                        }}
+                      >
+                        {t}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Message */}
               <div className="mt-10">
                 <label htmlFor="message" style={LABEL_STYLE}>
-                  Tell me about your brand and what you're trying to solve
+                  Tell me about your business, what you're building and where you need strategic direction
                   <span style={{ opacity: 0.5, marginLeft: "0.5em", letterSpacing: "0.1em" }}>optional</span>
                 </label>
                 <textarea

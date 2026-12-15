@@ -38,10 +38,10 @@ const ORG_SCHEMA = JSON.stringify({
   "name": "AVANA Showroom",
   "url": "https://avanashowroom.com",
   "logo": "https://avanashowroom.com/avana-logo.png",
-  "description": "Luxury fashion wholesale showroom representing the world's most coveted resortwear brands.",
+  "description": "Independent fashion consultancy and international wholesale agency. AVANA Showroom represents distinctive fashion and resortwear brands worldwide and offers strategic consulting across brand strategy, wholesale, product and fashion technology.",
   "founder": {
     "@type": "Person",
-    "name": "Amanda Vanas",
+    "name": "Amanda Van As",
     "url": "https://avanashowroom.com/meet-the-founder"
   },
   "contactPoint": {

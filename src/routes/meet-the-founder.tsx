@@ -31,21 +31,21 @@ const EYEBROW: React.CSSProperties = {
 export const Route = createFileRoute("/meet-the-founder")({
   head: () => ({
     meta: [
-      { title: "Meet the Founder — Amanda Vanas | AVANA" },
+      { title: "Meet the Founder: Amanda Van As | AVANA" },
       {
         name: "description",
         content:
-          "Sixteen years across New York PR, celebrity representation, and luxury fashion. Amanda Vanas, founder of AVANA Showroom, on building where relationships meet intelligent systems.",
+          "Amanda Van As is a fashion industry consultant, brand strategist and founder of AVANA Showroom, with over 16 years across fashion, PR and international wholesale.",
       },
       { name: "robots", content: "index, follow" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://avanashowroom.com/meet-the-founder" },
-      { property: "og:title", content: "Meet the Founder — Amanda Vanas | AVANA" },
-      { property: "og:description", content: "Sixteen years across New York PR, celebrity representation, and luxury fashion. Building where relationships meet intelligent systems." },
+      { property: "og:title", content: "Meet the Founder: Amanda Van As | AVANA" },
+      { property: "og:description", content: "Amanda Van As is a fashion industry consultant, brand strategist and founder of AVANA Showroom, with over 16 years across fashion, PR and international wholesale." },
       { property: "og:image", content: "https://avanashowroom.com/amanda-founder.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Meet the Founder — Amanda Vanas | AVANA" },
-      { name: "twitter:description", content: "Sixteen years across New York PR, celebrity representation, and luxury fashion." },
+      { name: "twitter:title", content: "Meet the Founder: Amanda Van As | AVANA" },
+      { name: "twitter:description", content: "Amanda Van As is a fashion industry consultant, brand strategist and founder of AVANA Showroom, with over 16 years across fashion, PR and international wholesale." },
       { name: "twitter:image", content: "https://avanashowroom.com/amanda-founder.png" },
     ],
     links: [{ rel: "canonical", href: "https://avanashowroom.com/meet-the-founder" }],
@@ -64,8 +64,8 @@ function G({ children }: { children: React.ReactNode }) {
 const PERSON_SCHEMA = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Amanda Vanas",
-  "jobTitle": "Founder & CEO",
+  "name": "Amanda Van As",
+  "jobTitle": "Fashion Industry Consultant, Brand Strategist, Entrepreneur & Founder of AVANA Showroom",
   "worksFor": {
     "@type": "Organization",
     "name": "AVANA Showroom",
@@ -73,7 +73,15 @@ const PERSON_SCHEMA = JSON.stringify({
   },
   "url": "https://avanashowroom.com/meet-the-founder",
   "image": "https://avanashowroom.com/amanda-founder.png",
-  "description": "Sixteen years across New York PR, celebrity representation, and luxury fashion. Founder of AVANA Showroom and AI by AVANA.",
+  "description": "Amanda Van As is a fashion industry consultant, brand strategist and founder of AVANA Showroom, with over 16 years across fashion, PR and international wholesale.",
+  "knowsAbout": [
+    "Fashion business and brand strategy",
+    "International wholesale",
+    "Product development",
+    "Commercial strategy",
+    "Entrepreneurship",
+    "Fashion technology and innovation"
+  ],
   "email": "amanda@avanashowroom.com"
 });
 
@@ -187,7 +195,7 @@ function HeroSection() {
                 margin: "0 0 0.4rem",
               }}
             >
-              Amanda Vanas
+              Amanda Van As
             </h2>
           </Reveal>
 
@@ -202,7 +210,7 @@ function HeroSection() {
                 margin: "0 0 1.1rem",
               }}
             >
-              Founder &amp; CEO
+              Fashion Industry Consultant, Brand Strategist, Entrepreneur &amp; Founder of AVANA Showroom
             </p>
           </Reveal>
 
@@ -217,7 +225,7 @@ function HeroSection() {
               }}
             >
               Sixteen years across New York PR, celebrity representation, and luxury fashion.
-              Now building where relationships meet intelligent systems.
+              Now working across fashion, business and technology.
             </p>
           </Reveal>
         </div>
@@ -228,7 +236,7 @@ function HeroSection() {
         <div className="relative w-full">
           <motion.img
             src="/amanda-founder.png"
-            alt="Amanda Vanas, founder of AVANA"
+            alt="Amanda Van As, founder of AVANA"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: DUR_SLOW, ease: EASE_SULTRY, delay: 0.1 }}
@@ -264,7 +272,7 @@ function HeroSection() {
                 margin: "0 0 0.5rem",
               }}
             >
-              Amanda Vanas
+              Amanda Van As
             </h1>
           </Reveal>
           <Reveal delay={0.14}>
@@ -278,7 +286,7 @@ function HeroSection() {
                 margin: "0 0 1.25rem",
               }}
             >
-              Founder &amp; CEO
+              Fashion Industry Consultant, Brand Strategist, Entrepreneur &amp; Founder of AVANA Showroom
             </p>
           </Reveal>
           <Reveal delay={0.18}>
@@ -291,7 +299,7 @@ function HeroSection() {
               }}
             >
               Sixteen years across New York PR, celebrity representation, and luxury fashion.
-              Now building where relationships meet intelligent systems.
+              Now working across fashion, business and technology.
             </p>
           </Reveal>
         </div>
@@ -558,17 +566,20 @@ function ChaptersSection() {
                   What's next
                 </h2>
                 <p style={{ ...PROSE, marginBottom: "1.5rem" }}>
-                  Today, I'm evolving AVANA Showroom into an <G>AI-led wholesale agency</G>. I'm focused
-                  on modernizing how brands scale by combining deep industry relationships with intelligent
-                  systems that improve buyer targeting, streamline outreach, and bring clarity to a
-                  traditionally opaque process. This isn't about replacing the human side of fashion,
-                  it's about enhancing it with smarter infrastructure.
+                  Today, <G>AVANA</G> is an independent fashion consultancy and international wholesale
+                  agency. I work with founders, established brands, retailers, luxury hospitality businesses
+                  and technology companies on brand strategy, international distribution, product
+                  development and commercial growth.
+                </p>
+                <p style={{ ...PROSE, marginBottom: "1.5rem" }}>
+                  My expertise spans <G>fashion business and brand strategy, international wholesale,
+                  product development, commercial strategy, entrepreneurship, and fashion technology and
+                  innovation</G>.
                 </p>
                 <p style={PROSE}>
-                  My work sits at the intersection of{" "}
-                  <G>wholesale strategy, celebrity and fashion PR, and emerging technology</G>. I believe
-                  the future of fashion belongs to brands that are both creatively strong and operationally
-                  intelligent, and I'm building the systems to support that evolution.
+                  My work sits at the intersection of fashion, business and technology. I believe the future
+                  of fashion belongs to brands that are both creatively strong and commercially intelligent,
+                  and I bring real industry experience to helping them get there.
                 </p>
               </div>
             </div>

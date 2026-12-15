@@ -7,7 +7,6 @@ import { EASE_SULTRY } from "@/lib/motion";
 const NAV_ITEMS = [
   { label: "Our Brands", href: "/#brands", internal: false },
   { label: "Become a Retailer", href: "/become-a-retailer", internal: true },
-  { label: "AI by AVANA", href: "/ai-by-avana", internal: true },
   { label: "Consulting", href: "/consulting", internal: true },
   { label: "Meet the Founder", href: "/meet-the-founder", internal: true },
 ];
@@ -119,7 +118,7 @@ export function TopNav({
               <li key={item.label}>
                 {item.internal ? (
                   <Link
-                    to={item.href as ("/become-a-retailer" | "/ai-by-avana" | "/consulting" | "/meet-the-founder")}
+                    to={item.href as ("/become-a-retailer" | "/consulting" | "/meet-the-founder")}
                     className={`nav-link type-caption ${dark ? "text-[#F7F4EF]" : "text-foreground"}`}
                   >
                     {item.label}
@@ -230,7 +229,7 @@ export function TopNav({
                 >
                   {item.internal ? (
                     <Link
-                      to={item.href as ("/become-a-retailer" | "/ai-by-avana" | "/consulting" | "/meet-the-founder")}
+                      to={item.href as ("/become-a-retailer" | "/consulting" | "/meet-the-founder")}
                       onClick={closeMenu}
                       className="flex items-center py-5"
                       style={{ borderBottom: `1px solid rgba(184,144,46,0.18)` }}
