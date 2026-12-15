@@ -749,15 +749,15 @@ function CredibilitySection() {
           ))}
         </div>
 
-        <div className="mt-12">
+        <div className="mt-12 text-center">
           <div>
             <Reveal delay={0.05}>
-              <p style={{ ...BODY_P, maxWidth: "62ch" }}>
+              <p style={{ ...BODY_P, maxWidth: "62ch", marginLeft: "auto", marginRight: "auto" }}>
                 My experience spans the entire fashion business lifecycle, from identifying a market opportunity and developing a collection to establishing its pricing, positioning, distribution and long-term commercial strategy.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <p style={{ ...BODY_P, maxWidth: "62ch" }}>
+              <p style={{ ...BODY_P, maxWidth: "62ch", marginLeft: "auto", marginRight: "auto" }}>
                 Throughout my career, I've worked with emerging designers, established fashion businesses, international retailers and luxury hospitality destinations.
               </p>
             </Reveal>
@@ -775,6 +775,7 @@ function CredibilitySection() {
                   margin: 0,
                   display: "flex",
                   flexWrap: "wrap",
+                  justifyContent: "center",
                   rowGap: "0.4rem",
                 }}
               >
