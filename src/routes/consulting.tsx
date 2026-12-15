@@ -719,9 +719,9 @@ function CredibilitySection() {
           style={{ borderTop: "1px solid rgba(184,144,46,0.2)", borderBottom: "1px solid rgba(184,144,46,0.2)" }}
         >
           {STATS.map((s, i) => (
-            <Reveal key={s.value} delay={0.06 * i}>
+            <Reveal key={s.value} delay={0.06 * i} className="h-full">
               <div
-                className={`py-8 md:py-10 md:px-8 ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""} ${i === 0 ? "md:pl-0" : ""}`}
+                className={`h-full py-8 md:py-10 md:px-8 ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""} ${i === 0 ? "md:pl-0" : ""}`}
                 style={{ borderColor: "rgba(184,144,46,0.2)" }}
               >
                 <p
@@ -749,16 +749,15 @@ function CredibilitySection() {
           ))}
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-[0.35fr_1fr] md:gap-12">
-          <div />
+        <div className="mt-12">
           <div>
             <Reveal delay={0.05}>
-              <p style={BODY_P}>
+              <p style={{ ...BODY_P, maxWidth: "62ch" }}>
                 My experience spans the entire fashion business lifecycle, from identifying a market opportunity and developing a collection to establishing its pricing, positioning, distribution and long-term commercial strategy.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
-              <p style={BODY_P}>
+              <p style={{ ...BODY_P, maxWidth: "62ch" }}>
                 Throughout my career, I've worked with emerging designers, established fashion businesses, international retailers and luxury hospitality destinations.
               </p>
             </Reveal>
@@ -781,8 +780,8 @@ function CredibilitySection() {
               >
                 {RELATIONSHIPS.map((r, i) => (
                   <span key={r} style={{ whiteSpace: "nowrap" }}>
-                    {i > 0 && <span aria-hidden style={{ color: GOLD, margin: "0 0.75em" }}>·</span>}
-                    {r}{i < RELATIONSHIPS.length - 1 ? " " : ""}
+                    {r}
+                    {i < RELATIONSHIPS.length - 1 && <span aria-hidden style={{ color: GOLD, margin: "0 0.75em" }}>·</span>}{" "}
                   </span>
                 ))}
               </p>
