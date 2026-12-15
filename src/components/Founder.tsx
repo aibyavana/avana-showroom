@@ -1,4 +1,4 @@
-import { useRef, useState, Fragment } from "react";
+import { useRef, Fragment } from "react";
 import {
   motion,
   useReducedMotion,
@@ -6,7 +6,6 @@ import {
   useTransform,
   useInView,
 } from "framer-motion";
-import { WaitlistModal } from "./WaitlistModal";
 import { GOLD, WARM_GREY, CANVAS } from "@/lib/tokens";
 import { Reveal } from "@/components/Reveal";
 
@@ -81,7 +80,6 @@ export function Founder() {
   const portraitY = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["14%", "-14%"]);
 
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
 
 
   return (
@@ -146,37 +144,8 @@ export function Founder() {
               <p>
                 <strong className="font-bold">AVANA Showroom</strong> is my
                 agency. <strong className="font-bold">AI by AVANA</strong> is
-                how I help brands build the right systems. And{" "}
-                <strong className="font-bold">market hitch</strong> is the
-                wholesale infrastructure I wish I'd had — think IG for fashion
-                brands and buyers. No influencers, no fluff. B2B discovery
-                without the noise: real deals, real connections, real
-                transactions.
+                how I help brands build the right systems.
               </p>
-            </Reveal>
-
-            {/* LEFT CTA — Market Hitch waitlist */}
-            <Reveal delay={0.8} className="mt-12">
-              <button
-                type="button"
-                onClick={() => setWaitlistOpen(true)}
-                className="group relative inline-block text-sm uppercase"
-                style={{
-                  color: GOLD,
-                  fontFamily: "Arial, Helvetica, sans-serif",
-                  letterSpacing: "0.28em",
-                  background: "none",
-                  border: "none",
-                  padding: 0,
-                  cursor: "pointer",
-                }}
-              >
-                Get on the waitlist for market hitch
-                <span
-                  className="absolute left-0 -bottom-1 h-px w-full origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100"
-                  style={{ backgroundColor: GOLD }}
-                />
-              </button>
             </Reveal>
           </motion.div>
 
@@ -372,37 +341,12 @@ export function Founder() {
           <p>
             <strong className="font-bold">AVANA Showroom</strong> is my agency.{" "}
             <strong className="font-bold">AI by AVANA</strong> is how I help
-            brands build the right systems. And{" "}
-            <strong className="font-bold">market hitch</strong> is the wholesale
-            infrastructure I wish I'd had — think IG for fashion brands and
-            buyers. No influencers, no fluff. B2B discovery without the noise:
-            real deals, real connections, real transactions.
+            brands build the right systems.
           </p>
         </Reveal>
 
-        {/* Mobile CTAs — stacked */}
+        {/* Mobile CTA */}
         <Reveal delay={0.4} className="mt-10">
-          <button
-            type="button"
-            onClick={() => setWaitlistOpen(true)}
-            className="inline-block text-sm uppercase text-left"
-            style={{
-              color: GOLD,
-              fontFamily: "Arial, Helvetica, sans-serif",
-              letterSpacing: "0.28em",
-              background: "none",
-              border: "none",
-              padding: 0,
-              cursor: "pointer",
-              borderBottom: `1px solid ${GOLD}`,
-              paddingBottom: 4,
-            }}
-          >
-            Get on the waitlist for market hitch
-          </button>
-        </Reveal>
-
-        <Reveal delay={0.55} className="mt-8">
           <a
             href={MAILTO}
             className="inline-block text-sm uppercase"
@@ -455,8 +399,6 @@ export function Founder() {
           </div>
         </motion.div>
       </div>
-
-      <WaitlistModal open={waitlistOpen} onClose={() => setWaitlistOpen(false)} />
     </section>
   );
 }
